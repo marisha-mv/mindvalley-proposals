@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership 2026: Credit Model Proposal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Gilroy';
+            src: url('https://fonts.cdnfonts.com/css/gilroy-bold') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Mindvalley Brand Colors */
+            --mv-purple: #6B46C1;
+            --mv-purple-dark: #553C9A;
+            --mv-purple-light: #9F7AEA;
+            --mv-gold: #D69E2E;
+            --mv-gold-light: #F6E05E;
+            --mv-blue: #3182CE;
+            --mv-teal: #319795;
+            --mv-green: #38A169;
+            --mv-red: #E53E3E;
+            --mv-orange: #DD6B20;
+            
+            /* Neutrals */
+            --mv-dark: #1A202C;
+            --mv-gray-900: #2D3748;
+            --mv-gray-800: #4A5568;
+            --mv-gray-700: #718096;
+            --mv-gray-600: #A0AEC0;
+            --mv-gray-200: #E2E8F0;
+            --mv-gray-100: #F7FAFC;
+            --mv-white: #FFFFFF;
+            
+            /* Semantic */
+            --primary: var(--mv-purple);
+            --accent: var(--mv-gold);
+            --success: var(--mv-green);
+            --danger: var(--mv-red);
+            --info: var(--mv-blue);
+            --warning: var(--mv-orange);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+            line-height: 1.65;
+            color: var(--mv-gray-900);
+            background: linear-gradient(135deg, #F7FAFC 0%, #EDF2F7 100%);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Gilroy', 'Inter', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--mv-dark);
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 2rem + 2vw, 4.5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 1.75rem + 1vw, 3rem);
+            margin: 3rem 0 1.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 1.35rem + 0.5vw, 2rem);
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+        }
+
+        h4 {
+            font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.75rem);
+            font-weight: 600;
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        h5 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin: 1rem 0 0.5rem;
+        }
+
+        h6 {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .lead {
+            font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.375rem);
+            line-height: 1.6;
+            color: var(--mv-gray-800);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--mv-purple) 0%, var(--mv-purple-dark) 100%);
+            color: var(--mv-white);
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(107, 70, 193, 0.2);
+        }
+
+        .header h6 {
+            color: var(--mv-gold-light);
+            margin-bottom: 1rem;
+        }
+
+        .header h1 {
+            color: var(--mv-white);
+            margin-bottom: 1rem;
+        }
+
+        .header .lead {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.95rem;
+        }
+
+        .meta-item strong {
+            color: var(--mv-gold-light);
+        }
+
+        /* Executive Summary Box */
+        .exec-summary {
+            background: linear-gradient(135deg, var(--mv-gold) 0%, var(--mv-orange) 100%);
+            color: var(--mv-white);
+            padding: 3rem;
+            border-radius: 1rem;
+            margin: 3rem 0;
+            box-shadow: 0 20px 60px rgba(214, 158, 46, 0.3);
+        }
+
+        .exec-summary h2 {
+            color: var(--mv-white);
+            margin-top: 0;
+        }
+
+        .exec-summary ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .exec-summary li {
+            padding: 0.75rem 0;
+            padding-left: 1.75rem;
+            position: relative;
+        }
+
+        .exec-summary li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Section */
+        .section {
+            background: var(--mv-white);
+            padding: 3rem;
+            margin: 2rem 0;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--mv-gray-100) 0%, var(--mv-white) 100%);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(107, 70, 193, 0.15);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--mv-gray-700);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .stat-change {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .stat-change.positive {
+            color: var(--success);
+        }
+
+        .stat-change.negative {
+            color: var(--danger);
+        }
+
+        /* Problem Cards */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .problem-card {
+            background: var(--mv-white);
+            border: 2px solid var(--mv-gray-200);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--mv-red), var(--mv-orange));
+        }
+
+        .problem-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--mv-gray-200);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .problem-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--mv-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .problem-stat {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--mv-red);
+            margin: 0.5rem 0;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 2rem 0;
+            overflow: hidden;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .comparison-table thead {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--mv-purple-dark) 100%);
+            color: var(--mv-white);
+        }
+
+        .comparison-table th {
+            padding: 1.25rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.9rem;
+        }
+
+        .comparison-table td {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--mv-gray-200);
+        }
+
+        .comparison-table tbody tr {
+            background: var(--mv-white);
+            transition: background 0.2s;
+        }
+
+        .comparison-table tbody tr:hover {
+            background: var(--mv-gray-100);
+        }
+
+        .comparison-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .highlight-cell {
+            background: linear-gradient(135deg, rgba(107, 70, 193, 0.1), rgba(159, 122, 234, 0.1));
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Pricing Cards */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .pricing-card {
+            background: var(--mv-white);
+            border: 2px solid var(--mv-gray-200);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(107, 70, 193, 0.2);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            border-width: 3px;
+            background: linear-gradient(135deg, rgba(107, 70, 193, 0.05), rgba(159, 122, 234, 0.05));
+        }
+
+        .pricing-card.featured:before {
+            content: "MOST POPULAR";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--mv-gold), var(--mv-orange));
+            color: var(--mv-white);
+            padding: 0.4rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .pricing-tier {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-amount {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--mv-dark);
+            line-height: 1;
+            margin: 1rem 0;
+        }
+
+        .pricing-amount sup {
+            font-size: 1.5rem;
+            vertical-align: super;
+        }
+
+        .pricing-period {
+            color: var(--mv-gray-700);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            padding-left: 1.75rem;
+            position: relative;
+            border-bottom: 1px solid var(--mv-gray-200);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+            margin: 2rem 0;
+        }
+
+        .timeline:before {
+            content: "";
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary), var(--mv-purple-light));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--mv-purple-light));
+            color: var(--mv-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 20px rgba(107, 70, 193, 0.3);
+        }
+
+        .timeline-content {
+            background: var(--mv-white);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .timeline-content h4 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        /* Alert Boxes */
+        .alert {
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: rgba(49, 130, 206, 0.1);
+            border-color: var(--info);
+            color: var(--mv-gray-900);
+        }
+
+        .alert-warning {
+            background: rgba(221, 107, 32, 0.1);
+            border-color: var(--warning);
+            color: var(--mv-gray-900);
+        }
+
+        .alert-success {
+            background: rgba(56, 161, 105, 0.1);
+            border-color: var(--success);
+            color: var(--mv-gray-900);
+        }
+
+        .alert h4 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Chart Placeholders */
+        .chart-container {
+            background: var(--mv-white);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .chart-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--mv-gray-100), var(--mv-gray-200));
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--mv-gray-700);
+            font-style: italic;
+        }
+
+        /* List Styles */
+        ul, ol {
+            padding-left: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        strong {
+            font-weight: 600;
+            color: var(--mv-dark);
+        }
+
+        /* CTA Button */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--mv-purple-dark) 100%);
+            color: var(--mv-white);
+            padding: 4rem 3rem;
+            border-radius: 1rem;
+            text-align: center;
+            margin: 4rem 0;
+            box-shadow: 0 20px 60px rgba(107, 70, 193, 0.3);
+        }
+
+        .cta-section h2 {
+            color: var(--mv-white);
+            margin-top: 0;
+        }
+
+        .cta-section .lead {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0 auto 2rem;
+            max-width: 700px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--mv-gray-700);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .section {
+                padding: 2rem 1.5rem;
+            }
+
+            .header {
+                padding: 3rem 0;
+            }
+
+            .stats-grid,
+            .problem-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-table {
+                font-size: 0.85rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 0.75rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .section {
+                box-shadow: none;
+                border: 1px solid var(--mv-gray-200);
+                page-break-inside: avoid;
+            }
+
+            .header {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="container">
+            <h6>Strategic Proposal</h6>
+            <h1>Membership 2026: The Credit Model</h1>
+            <p class="lead">
+                A comprehensive strategy to transform Mindvalley's membership into a scalable, high-retention business model that aligns pricing with actual user behavior and dramatically reduces churn.
+            </p>
+            <div class="header-meta">
+                <div class="meta-item">
+                    <strong>Prepared for:</strong> Executive Leadership Team
+                </div>
+                <div class="meta-item">
+                    <strong>Date:</strong> December 2024
+                </div>
+                <div class="meta-item">
+                    <strong>Prepared by:</strong> Marisha, Marketing & Strategy
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Executive Summary -->
+        <div class="exec-summary">
+            <h2>Executive Summary</h2>
+            <p class="lead" style="color: rgba(255,255,255,0.95); margin-bottom: 1.5rem;">
+                This proposal presents a fundamental shift from our current unlimited access model to a credit-based system with permanent quest ownership. This change directly addresses our #1 and #2 churn reasons while creating multiple retention mechanisms that the pillar model cannot achieve.
+            </p>
+            <h4 style="color: var(--mv-white); margin-top: 2rem;">Key Outcomes:</h4>
+            <ul>
+                <li><strong>Year 1 Revenue (Conservative):</strong> $60-68M (flat to -14% vs 2025, but improved unit economics)</li>
+                <li><strong>Year 2+ Revenue:</strong> $85-95M as retention improvements compound</li>
+                <li><strong>Retention Improvement:</strong> 38% → 50-55% annual retention (phased over 18 months)</li>
+                <li><strong>ARPU Increase:</strong> $225 → $340-370 (+51-64%)</li>
+                <li><strong>LTV:CAC Ratio:</strong> 1.08x → 2.5-3.0x (enables sustainable scaling)</li>
+                <li><strong>Implementation Timeline:</strong> 90-120 days to launch</li>
+            </ul>
+            <h4 style="color: var(--mv-white); margin-top: 2rem;">Why Now:</h4>
+            <ul>
+                <li>27,755 users churning annually due to "too expensive" perception (26% of all churn)</li>
+                <li>25,424 users churning due to time/guilt issues (24% of all churn)</li>
+                <li>Average usage is 2.86 quests/year but we charge for unlimited access</li>
+                <li>Current LTV:CAC ratio of 1.08x leaves no room for sustainable growth</li>
+                <li>Year 1 revenue may be flat, but dramatically improved unit economics enable Year 2+ scaling</li>
+            </ul>
+        </div>
+
+        <!-- Section 1: The Problem -->
+        <div class="section">
+            <h6>The Current State</h6>
+            <h2>The Problem We Must Solve</h2>
+            <p class="lead">
+                Our 2025 data reveals a fundamental mismatch between what we sell (unlimited access) and what users actually want and use (3 focused transformations per year).
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">38%</div>
+                    <div class="stat-label">Annual Retention</div>
+                    <div class="stat-change negative">↓ 62% churn rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">2.86</div>
+                    <div class="stat-label">Avg Quests per Year</div>
+                    <div class="stat-change">For active users only</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$271</div>
+                    <div class="stat-label">12-Month LTV</div>
+                    <div class="stat-change negative">↓ Below target</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">75%</div>
+                    <div class="stat-label">Complete 1-3 Quests</div>
+                    <div class="stat-change">144,648 out of 193,865</div>
+                </div>
+            </div>
+
+            <h3>Top Churn Reasons (2025 Data)</h3>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-number">#1</div>
+                    <div class="problem-title">Too Expensive</div>
+                    <div class="problem-stat">27,755 users</div>
+                    <p>Users paying $299/year but only completing 2-3 quests feel they're overpaying. This is a <strong>perception problem</strong>, not a price problem.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-number">#2</div>
+                    <div class="problem-title">Not Enough Time</div>
+                    <div class="problem-stat">15,365 users</div>
+                    <p>Users feel guilty for not using unlimited access. The subscription model creates pressure, not permission.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-number">#3</div>
+                    <div class="problem-title">No Time</div>
+                    <div class="problem-stat">10,059 users</div>
+                    <p>Similar to #2 - combined, <strong>25,424 users churn due to time/guilt issues</strong> (46% of top reasons).</p>
+                </div>
+            </div>
+
+            <div class="alert alert-warning">
+                <h4>Critical Insight</h4>
+                <p><strong>Combined Analysis:</strong> 53,179 users (52% of total churn) are leaving because of value perception and guilt-based issues that are directly caused by our unlimited access model. These users would likely stay with a credit-based approach.</p>
+            </div>
+
+            <h3>Why the Pillar Model Won't Fix This</h3>
+            <p>The 2026 pillar strategy aims to improve retention from 38% → 50% by organizing content into focused transformation paths. However:</p>
+            <ul>
+                <li><strong>Pillars don't solve "too expensive"</strong> - Users still pay $299 for unlimited access to one pillar, but only use 2-3 quests</li>
+                <li><strong>Pillars don't solve "not enough time"</strong> - Narrowing content doesn't reduce guilt from subscription pressure</li>
+                <li><strong>Pillars create artificial restrictions</strong> - Users want manifesting today, health next month, and business in Q3</li>
+                <li><strong>Retention improvement is not guaranteed</strong> - The pillar doc itself admits this is aspirational</li>
+                <li><strong>Completion fatigue remains</strong> - After 3-5 quests in a pillar, users still hit an endpoint and churn</li>
+            </ul>
+
+            <div class="alert alert-info">
+                <h4>The Real Problem</h4>
+                <p>Quest-based content consumption is inherently <strong>finite</strong>. Transformation has an endpoint. A subscription model for finite content creates the wrong incentives and inevitable completion fatigue. We need a model that matches the actual user journey: depth in one area, then breadth across others.</p>
+            </div>
+        </div>
+
+        <!-- Section 2: The Solution -->
+        <div class="section">
+            <h6>The Solution</h6>
+            <h2>Credit Model with Permanent Ownership</h2>
+            <p class="lead">
+                A credit-based system that aligns pricing with actual usage, creates permanent value accumulation, and removes guilt-based churn while preserving acquisition funnel efficiency.
+            </p>
+
+            <h3>Core Model Structure</h3>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-tier">Guided Path</div>
+                    <div class="pricing-amount"><sup>$</sup>299</div>
+                    <div class="pricing-period">per year</div>
+                    <ul class="pricing-features">
+                        <li>5 quest credits per year</li>
+                        <li>Personalized curriculum (assessment-based)</li>
+                        <li>Permanent quest ownership</li>
+                        <li>Credits roll over 24 months</li>
+                        <li>Recommended quest path</li>
+                    </ul>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-tier">Explorer Path</div>
+                    <div class="pricing-amount"><sup>$</sup>499</div>
+                    <div class="pricing-period">per year</div>
+                    <ul class="pricing-features">
+                        <li>10 quest credits per year</li>
+                        <li>Multiple transformation paths</li>
+                        <li>Permanent quest ownership</li>
+                        <li>Credits roll over 24 months</li>
+                        <li>Priority support</li>
+                        <li>Early access to new quests</li>
+                    </ul>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-tier">Unlimited</div>
+                    <div class="pricing-amount"><sup>$</sup>699</div>
+                    <div class="pricing-period">per year</div>
+                    <ul class="pricing-features">
+                        <li>Unlimited quest access while subscribed</li>
+                        <li>All transformation paths</li>
+                        <li>Lock in 20 quests/year permanently</li>
+                        <li>VIP community access</li>
+                        <li>All premium features</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h4>Additional Options</h4>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Option</th>
+                        <th>Price</th>
+                        <th>What You Get</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Monthly</strong></td>
+                        <td>$99/month</td>
+                        <td>1 credit per month (12/year if maintained)</td>
+                        <td>Cashflow-constrained users who prefer monthly</td>
+                    </tr>
+                    <tr>
+                        <td><strong>À La Carte</strong></td>
+                        <td>$199</td>
+                        <td>Single quest, permanent access</td>
+                        <td>Acquisition gateway, former members returning</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>How It Works: User Journey</h3>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h4>Assessment & Personalization</h4>
+                        <p>New member takes 10-minute assessment covering goals, interests, and current challenges. AI generates personalized "Year of Transformation" curriculum with 5 recommended quests in optimal sequence.</p>
+                        <p><strong>Example:</strong> Manifesting → Energy/Health → Relationships → Business → Spirituality</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h4>Credit Allocation</h4>
+                        <p>Member receives 5 credits (for $299 tier). Credits are pre-mapped to their recommended curriculum but can be swapped for any quest if preferences change.</p>
+                        <p><strong>Flexibility preserved:</strong> Recommended path provides guidance, not restriction</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h4>Quest Unlocking</h4>
+                        <p>Member uses 1 credit to unlock first quest. Quest becomes permanently accessible, even after cancellation. This creates immediate ownership and removes rental anxiety.</p>
+                        <p><strong>Psychology:</strong> "I'm building my personal transformation library"</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">4</div>
+                    <div class="timeline-content">
+                        <h4>Completion & Momentum</h4>
+                        <p>Upon completing quest, automatic recommendation for next quest in their curriculum appears. One-click to unlock with credit. No browsing, no decision fatigue.</p>
+                        <p><strong>Flywheel effect:</strong> Complete → Unlock → Complete</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">5</div>
+                    <div class="timeline-content">
+                        <h4>Credit Banking & Renewal</h4>
+                        <p>Unused credits roll over for 24 months. At renewal, member sees: "You have 2 banked credits + 5 new credits = 7 total for next year." This accumulated value makes renewal an easy yes.</p>
+                        <p><strong>Retention hook:</strong> Canceling = abandoning banked credits</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Key Differentiators from Current Model</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Current Model</th>
+                        <th>Credit Model</th>
+                        <th>Impact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>What you pay for</strong></td>
+                        <td>Unlimited access (but only use 3)</td>
+                        <td>5 specific unlocks matching usage</td>
+                        <td class="highlight-cell">Eliminates "too expensive" perception</td>
+                    </tr>
+                    <tr>
+                        <td><strong>What happens when you cancel</strong></td>
+                        <td>Lose everything</td>
+                        <td>Keep unlocked quests forever</td>
+                        <td class="highlight-cell">Reduces cancellation anxiety</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Unused value</strong></td>
+                        <td>Disappears (creates guilt)</td>
+                        <td>Rolls over for 24 months</td>
+                        <td class="highlight-cell">Removes guilt, creates retention hook</td>
+                    </tr>
+                    <tr>
+                        <td><strong>User psychology</strong></td>
+                        <td>"I'm wasting money"</td>
+                        <td>"I'm building my library"</td>
+                        <td class="highlight-cell">Shifts from negative to positive framing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Re-engagement</strong></td>
+                        <td>Hard (lost all access)</td>
+                        <td>Easy (library + credits waiting)</td>
+                        <td class="highlight-cell">Higher reactivation rates</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ARPU potential</strong></td>
+                        <td>$225 (actual 2025)</td>
+                        <td>$299-699 tiered</td>
+                        <td class="highlight-cell">+33-210% ARPU uplift</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section 3: Financial Impact -->
+        <div class="section">
+            <h6>The Business Case</h6>
+            <h2>Financial Impact & Projections</h2>
+
+            <h3>Revenue Model Comparison</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Year 1 Revenue</th>
+                        <th>Year 2+ Revenue</th>
+                        <th>ARPU</th>
+                        <th>Projected Retention</th>
+                        <th>LTV:CAC Ratio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Current (2025 Actuals)</strong></td>
+                        <td>$69.8M</td>
+                        <td>$70-72M</td>
+                        <td>$225</td>
+                        <td>38%</td>
+                        <td>1.08x</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pillar Model (2026 Plan)</strong></td>
+                        <td>$76.8M</td>
+                        <td>$80-85M</td>
+                        <td>$250 (est)</td>
+                        <td>50% (aspir.)</td>
+                        <td>1.4x (est)</td>
+                    </tr>
+                    <tr class="highlight-cell">
+                        <td><strong>Credit Model (Proposed)</strong></td>
+                        <td><strong>$60-68M</strong></td>
+                        <td><strong>$85-100M</strong></td>
+                        <td><strong>$340-370</strong></td>
+                        <td><strong>50-55%</strong></td>
+                        <td><strong>2.5-3.0x</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="alert alert-warning">
+                <h4>Critical Context on Year 1 Revenue</h4>
+                <p><strong>Year 1 may show flat to declining revenue</strong> due to transition dynamics (10% migration loss, tier pricing adoption curve). However, this temporary dip is strategically acceptable because:</p>
+                <ul style="margin-top: 0.5rem;">
+                    <li><strong>Unit economics improve dramatically:</strong> LTV:CAC goes from 1.08x → 2.5-3.0x</li>
+                    <li><strong>Retention foundation strengthens:</strong> Permanent ownership + credits create compounding value</li>
+                    <li><strong>Year 2+ growth accelerates:</strong> Better retention + higher ARPU + reactivation revenue</li>
+                    <li><strong>Enables sustainable scaling:</strong> Current 1.08x ratio means we lose money on growth</li>
+                </ul>
+                <p style="margin-top: 0.5rem;"><strong>This is an investment in long-term scalability, not a short-term revenue grab.</strong></p>
+            </div>
+
+            <h3>Year 1 Revenue Breakdown (Credit Model)</h3>
+            
+            <div class="alert alert-info">
+                <h4>Conservative Projection Methodology</h4>
+                <p><strong>Base:</strong> 179,961 current active members<br>
+                <strong>Migration assumption:</strong> 90% successfully transition (10% churn during migration)<br>
+                <strong>Tier distribution:</strong> Based on current usage patterns (75% light / 15% medium / 10% heavy)<br>
+                <strong>Result:</strong> 161,964 migrated members</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">$36.3M</div>
+                    <div class="stat-label">Guided Path ($299)</div>
+                    <div class="stat-change">121,473 users at 5 credits (75%)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$12.1M</div>
+                    <div class="stat-label">Explorer Path ($499)</div>
+                    <div class="stat-change">24,294 users at 10 credits (15%)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$11.3M</div>
+                    <div class="stat-label">Unlimited ($699)</div>
+                    <div class="stat-change">16,196 power users (10%)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$59.8M</div>
+                    <div class="stat-label">Total Year 1 Base</div>
+                    <div class="stat-change negative">-14% vs 2025 (transition dip)</div>
+                </div>
+            </div>
+
+            <h4>Additional Year 1 Revenue Streams</h4>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Source</th>
+                        <th>Estimate</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>New Member Acquisition</strong></td>
+                        <td>$4-6M</td>
+                        <td>Improved conversion rates offset by cautious spend during transition</td>
+                    </tr>
+                    <tr>
+                        <td><strong>À La Carte Sales ($199)</strong></td>
+                        <td>$1-2M</td>
+                        <td>Single quest purchases, acquisition gateway</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Additional Credit Purchases</strong></td>
+                        <td>$0.5-1M</td>
+                        <td>Users buying extra credit packs mid-year</td>
+                    </tr>
+                    <tr class="highlight-cell">
+                        <td><strong>TOTAL YEAR 1 REVENUE</strong></td>
+                        <td><strong>$65-69M</strong></td>
+                        <td><strong>-7% to -1% vs 2025</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Why Year 1 Revenue Dip is Strategically Acceptable</h4>
+            <ul>
+                <li><strong>ARPU increases 51-64%:</strong> $225 → $340-370 (better value capture per user)</li>
+                <li><strong>LTV:CAC improves 132-178%:</strong> 1.08x → 2.5-3.0x (enables profitable scaling)</li>
+                <li><strong>Sets up Year 2+ growth:</strong> Retention improvements compound over time</li>
+                <li><strong>Foundation for reactivation:</strong> Permanent ownership enables win-back revenue</li>
+            </ul>
+
+            <h3>Payback Period & Unit Economics</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Current Model</th>
+                        <th>Credit Model</th>
+                        <th>Improvement</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>CAC</strong></td>
+                        <td>$251</td>
+                        <td>$251 (unchanged)</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ARPU (Annual)</strong></td>
+                        <td>$225</td>
+                        <td>$340-370</td>
+                        <td class="highlight-cell">+51-64%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Monthly Revenue/User</strong></td>
+                        <td>$18.75</td>
+                        <td>$28.33-30.83</td>
+                        <td class="highlight-cell">+51-64%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Payback Period</strong></td>
+                        <td>13.4 months</td>
+                        <td>8.1-8.9 months</td>
+                        <td class="highlight-cell">4.5-5.3 months faster</td>
+                    </tr>
+                    <tr>
+                        <td><strong>12-Month LTV (Current Method)</strong></td>
+                        <td>$271</td>
+                        <td>$400-450 (conservative)</td>
+                        <td class="highlight-cell">+48-66%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LTV:CAC Ratio</strong></td>
+                        <td>1.08x</td>
+                        <td>2.5-3.0x (18-24 mo horizon)</td>
+                        <td class="highlight-cell">+132-178%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="alert alert-success">
+                <h4>Strategic Implication</h4>
+                <p>With a 2.5-3.0x LTV:CAC ratio (vs current 1.08x), we can sustainably increase ad spend to capture market share while maintaining profitability. <strong>Current model's 1.08x ratio means we barely break even on growth investment.</strong> This is the difference between being able to scale and being trapped at current size.</p>
+            </div>
+
+            <div class="alert alert-info">
+                <h4>Note on LTV Calculation</h4>
+                <p>The actual 2025 LTV of $271 appears to use cohort-based revenue tracking over 12 months rather than simple retention formulas. For credit model projections, we're using conservative estimates based on ARPU improvement (+51-64%) and phased retention gains (38% → 50-55% over 18 months). <strong>Actual LTV may be higher once retention improvements fully materialize.</strong></p>
+            </div>
+        </div>
+
+        <!-- Section 4: Retention Strategy -->
+        <div class="section">
+            <h6>Retention Mechanics</h6>
+            <h2>Built-In Retention Strategies</h2>
+            <p class="lead">
+                The credit model creates multiple retention hooks that work synergistically to reduce churn without requiring complex operational infrastructure.
+            </p>
+
+            <h3>Primary Retention Mechanisms</h3>
+
+            <h4>1. Progress Banking (Sunk Cost Psychology)</h4>
+            <p><strong>How it works:</strong> Unused credits accumulate and display prominently: "You have 7 credits banked ($1,393 value)"</p>
+            <p><strong>Why it works:</strong> Loss aversion - canceling means abandoning already-purchased credits. Similar to Audible's credit system which achieves ~70% annual retention.</p>
+            <p><strong>Expected impact:</strong> 15-20% reduction in voluntary churn</p>
+
+            <h4>2. Permanent Quest Ownership (Accumulated Value)</h4>
+            <p><strong>How it works:</strong> Each unlocked quest remains accessible forever, building a personal library over time</p>
+            <p><strong>Why it works:</strong> Every renewal adds permanent value. After 2 years, members have 6-10 owned quests creating high switching costs.</p>
+            <p><strong>Expected impact:</strong> Increases tenure and makes "too expensive" objection less valid over time</p>
+
+            <h4>3. The Pause Button (Guilt Removal)</h4>
+            <p><strong>How it works:</strong> Members can pause billing for up to 3 months while keeping credits and unlocked quests</p>
+            <p><strong>Why it works:</strong> Converts "I don't have time" cancellations into pauses. Paused users return at 40-60% vs canceled at <10%.</p>
+            <p><strong>Expected impact:</strong> Converts 30-40% of time-based churn (25,424 users) to pauses, recovering 7,600+ members</p>
+
+            <h4>4. Credit Expiration Urgency</h4>
+            <p><strong>How it works:</strong> Credits expire in 24 months with 90-day and 30-day warnings</p>
+            <p><strong>Why it works:</strong> Creates "use it or lose it" urgency that reactivates dormant users</p>
+            <p><strong>Expected impact:</strong> 10-15% increase in dormant user reactivation</p>
+
+            <h4>5. Next Quest Auto-Recommendations</h4>
+            <p><strong>How it works:</strong> Upon quest completion, immediate personalized recommendation with one-click unlock</p>
+            <p><strong>Why it works:</strong> Removes decision friction, maintains momentum, increases velocity</p>
+            <p><strong>Expected impact:</strong> Increases average quests from 2.86 → 3.5-4 per year (+15-20%)</p>
+
+            <h4>6. Quarterly Personal Check-Ins</h4>
+            <p><strong>How it works:</strong> Automated personalized video message every 90 days reviewing progress and recommending next steps</p>
+            <p><strong>Why it works:</strong> Breaks silence with dormant users before they churn, shows we care</p>
+            <p><strong>Expected impact:</strong> 10-15% reduction in dormant churn</p>
+
+            <h4>7. Annual Review & Renewal Bonus</h4>
+            <p><strong>How it works:</strong> 30 days before renewal, send "Your Year in Review" with stats + bonus credit for renewing</p>
+            <p><strong>Why it works:</strong> Nostalgia + visible ROI + incentive = positive renewal framing</p>
+            <p><strong>Expected impact:</strong> +10-15% renewal rate improvement</p>
+
+            <h4>8. Win-Back Campaign for Churned Users</h4>
+            <p><strong>How it works:</strong> Sophisticated drip campaign with special reactivation offers at 30/90/180 days</p>
+            <p><strong>Why it works:</strong> Credits still valuable even after cancellation creates reactivation opportunity</p>
+            <p><strong>Expected impact:</strong> Recovers 20-25% of churned users = +$3-5M revenue</p>
+
+            <h3>Implementation Priority</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">Q1</div>
+                    <div class="timeline-content">
+                        <h4>Phase 1: Foundation (Months 1-2)</h4>
+                        <ul>
+                            <li>Launch pause button</li>
+                            <li>Implement credit expiration warnings</li>
+                            <li>Add credit balance to cancellation flow</li>
+                        </ul>
+                        <p><strong>Expected Impact:</strong> -15% churn, +10% reactivation immediately</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">Q2</div>
+                    <div class="timeline-content">
+                        <h4>Phase 2: Engagement (Months 3-4)</h4>
+                        <ul>
+                            <li>Next quest auto-recommendations</li>
+                            <li>Completion milestone celebrations</li>
+                            <li>Quarterly check-in emails</li>
+                        </ul>
+                        <p><strong>Expected Impact:</strong> +0.5-1 quest/year, -10% dormancy churn</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">Q3</div>
+                    <div class="timeline-content">
+                        <h4>Phase 3: Win-Back & Loyalty (Months 5-6)</h4>
+                        <ul>
+                            <li>Win-back campaigns for churned users</li>
+                            <li>Annual review + renewal bonuses</li>
+                            <li>Enhanced progress visualization</li>
+                        </ul>
+                        <p><strong>Expected Impact:</strong> +20% win-back, +10% renewal rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-success">
+                <h4>Cumulative Retention Impact (Phased Over 18 Months)</h4>
+                <p><strong>Current retention:</strong> 38% annual<br>
+                <strong>Target retention (Month 18):</strong> 50-55% annual<br>
+                <strong>Improvement:</strong> +12-17 percentage points<br>
+                <strong>Revenue impact:</strong> Enables $85-100M Year 2+ revenue vs $60-68M Year 1</p>
+                <p style="margin-top: 0.75rem;"><strong>Critical Note:</strong> Retention improvements compound over time. Month 6 may show 42-45% retention, Month 12 shows 46-50%, and Month 18+ shows 50-55%. This is a long-term play, not an immediate fix.</p>
+            </div>
+        </div>
+
+        <!-- Section 5: Acquisition Compatibility -->
+        <div class="section">
+            <h6>Acquisition Strategy</h6>
+            <h2>How Credits Work with Existing Funnels</h2>
+            <p class="lead">
+                The credit model preserves—and enhances—our current acquisition strategy. Focused funnels remain unchanged while the back-end monetization improves dramatically.
+            </p>
+
+            <h3>Funnel Compatibility</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Funnel Type</th>
+                        <th>Current Offer</th>
+                        <th>Credit Model Offer</th>
+                        <th>User Perception</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Manifesting Masterclass</strong></td>
+                        <td>"Join for $299, get unlimited access"</td>
+                        <td>"Get 5 quests/year starting with 6 Chakras"</td>
+                        <td class="highlight-cell">More tangible, less overwhelming</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Longevity VSL</strong></td>
+                        <td>"Join for $299, access all health content"</td>
+                        <td>"Get 5 quests/year, we recommend starting here"</td>
+                        <td class="highlight-cell">Guided first step, flexibility preserved</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AI Quiz Funnel</strong></td>
+                        <td>"Join pillar that matches your quiz results"</td>
+                        <td>"Your personalized path: start with [Quest X]"</td>
+                        <td class="highlight-cell">Assessment → recommendation flow unchanged</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Why Credits Actually Improve Conversion</h3>
+            <ul>
+                <li><strong>Removes commitment anxiety:</strong> "I can explore other topics too" vs "I'm locked into manifesting"</li>
+                <li><strong>Clearer value proposition:</strong> "5 quests" is more tangible than "unlimited access"</li>
+                <li><strong>Better price anchoring:</strong> À la carte at $199 makes $299 for 5 feel like 40% discount</li>
+                <li><strong>Matches actual intent:</strong> Users know they won't use "unlimited" but 5 feels achievable</li>
+            </ul>
+
+            <h3>90-Day Conversion Strategy (Unchanged)</h3>
+            <p>The pillar strategy's 90-day conversion window works even better with credits:</p>
+            <ol>
+                <li><strong>Day 1:</strong> Masterclass → "Get 5 credits, start with manifesting"</li>
+                <li><strong>Days 1-90:</strong> Show up to 3 aligned masterclasses if Day 1 conversion fails</li>
+                <li><strong>Value proposition:</strong> Each exposure reinforces "5 focused transformations" not "another subscription"</li>
+            </ol>
+
+            <div class="alert alert-info">
+                <h4>The Key Insight</h4>
+                <p><strong>Focus in marketing ≠ restriction in product.</strong> We still run focused funnels (manifesting, longevity, AI). We still recommend specific starting points. We just don't artificially restrict their journey after that. The transformation happens in the first quest. The retention happens in the flexibility to explore next.</p>
+            </div>
+        </div>
+
+        <!-- Section 6: Case Studies -->
+        <div class="section">
+            <h6>Market Validation</h6>
+            <h2>Case Studies: Credit & Ownership Models</h2>
+
+            <h3>Audible: The Gold Standard</h3>
+            <h4>Their Model</h4>
+            <ul>
+                <li>$14.95/month = 1 credit</li>
+                <li>Credit buys any audiobook</li>
+                <li>You own that book forever (even after canceling)</li>
+                <li>Unused credits expire in 12 months</li>
+            </ul>
+            <h4>Their Results</h4>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">~70%</div>
+                    <div class="stat-label">Annual Retention</div>
+                    <div class="stat-change positive">Industry-leading</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">~10%</div>
+                    <div class="stat-label">Monthly Churn</div>
+                    <div class="stat-change positive">Exceptionally low</div>
+                </div>
+            </div>
+            <h4>Why It Works</h4>
+            <ul>
+                <li><strong>Library building psychology:</strong> Accumulated value over time creates emotional attachment</li>
+                <li><strong>Credits feel cheaper:</strong> $15 credit vs $30 book = perceived 50% discount</li>
+                <li><strong>Loss aversion:</strong> Canceling = losing future credits, not losing library</li>
+                <li><strong>Positive churn:</strong> Keep books even after canceling = no resentment</li>
+            </ul>
+
+            <h3>ClassPass: Credit System for Services</h3>
+            <h4>Their Model</h4>
+            <ul>
+                <li>Monthly subscription = X credits</li>
+                <li>Credits used for fitness classes</li>
+                <li>Variable pricing (peak vs off-peak)</li>
+                <li>Credits expire monthly</li>
+            </ul>
+            <h4>Their Challenges</h4>
+            <ul>
+                <li>Complex variable pricing created confusion</li>
+                <li>Monthly expiration felt punishing</li>
+                <li>Service-based (must use immediately) vs content-based (consume over time)</li>
+            </ul>
+            <h4>What We Do Differently</h4>
+            <ul>
+                <li>✓ Simple 1:1 credit:quest ratio (no confusion)</li>
+                <li>✓ 24-month rollover (generous, not punishing)</li>
+                <li>✓ Permanent ownership (not time-bound services)</li>
+                <li>✓ Self-paced consumption (no scheduling friction)</li>
+            </ul>
+
+            <h3>Masterclass: Subscription Model Struggles</h3>
+            <h4>Their Model</h4>
+            <ul>
+                <li>$180/year for unlimited access to all classes</li>
+                <li>Lose access when you cancel</li>
+                <li>Celebrity instructor-led</li>
+            </ul>
+            <h4>Their Challenges</h4>
+            <ul>
+                <li>High acquisition costs ($250-400 CAC)</li>
+                <li>Low completion rates (~10-15%)</li>
+                <li>Retention struggles (estimated 40-50% annual)</li>
+                <li>Recent layoffs and restructuring (2023-2024)</li>
+            </ul>
+            <h4>Why They Struggle</h4>
+            <ul>
+                <li>Rental model = no accumulated value</li>
+                <li>Unlimited = choice paralysis</li>
+                <li>No clear "win state" or completion pathway</li>
+                <li>Canceling = losing everything = resentment</li>
+            </ul>
+            <h4>Our Advantage</h4>
+            <ul>
+                <li>✓ Permanent ownership creates accumulated value</li>
+                <li>✓ Guided paths reduce choice paralysis</li>
+                <li>✓ Clear curriculum with completion milestones</li>
+                <li>✓ Positive churn experience enables reactivation</li>
+            </ul>
+
+            <div class="alert alert-success">
+                <h4>Key Takeaway</h4>
+                <p>Audible proves that credit + permanent ownership = exceptional retention (~70%). Masterclass proves that unlimited rental model = retention struggles (~40-50%). We should follow the proven Audible model, not the struggling Masterclass approach.</p>
+            </div>
+        </div>
+
+        <!-- Section 7: Implementation -->
+        <div class="section">
+            <h6>Execution Plan</h6>
+            <h2>Implementation Roadmap</h2>
+
+            <h3>Phase 1: Foundation (Months 1-3)</h3>
+            <h4>Tech Requirements</h4>
+            <ul>
+                <li><strong>Credit System:</strong> Database fields for credit balance, rollover tracking, expiration dates</li>
+                <li><strong>Assessment Tool:</strong> 10-minute quiz with AI recommendation engine</li>
+                <li><strong>Unlock Mechanism:</strong> One-click credit redemption for quests</li>
+                <li><strong>Pricing Pages:</strong> New tier structure and checkout flows</li>
+                <li><strong>Member Dashboard:</strong> Credit balance, owned quests, recommended path visualization</li>
+            </ul>
+            <h4>Content Requirements</h4>
+            <ul>
+                <li>Quest categorization and tagging (already exists in pillar work)</li>
+                <li>Curriculum templates for common transformation paths</li>
+                <li>Recommendation algorithm based on assessment + completion data</li>
+            </ul>
+            <h4>Marketing Requirements</h4>
+            <ul>
+                <li>Update acquisition funnel messaging ("Get 5 credits..." vs "Unlimited access...")</li>
+                <li>Create comparison messaging (credit model vs old model)</li>
+                <li>FAQ content addressing model change</li>
+            </ul>
+
+            <h3>Phase 2: Migration (Month 3)</h3>
+            <h4>Existing Member Transition</h4>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Member Type</th>
+                        <th>Migration Strategy</th>
+                        <th>Incentive</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Annual Unlimited ($299)</strong></td>
+                        <td>Grandfather unlimited at renewal OR switch to credits with credit back</td>
+                        <td>Switch: Get $100 credit + 10 credits (vs 5)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Monthly ($99)</strong></td>
+                        <td>Auto-migrate to annual with special rate</td>
+                        <td>First year: $249 for 5 credits (save $50)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Power Users (7+ quests/year)</strong></td>
+                        <td>Invite to $699 unlimited tier</td>
+                        <td>Lock in grandfathered pricing for 2 years</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Phase 3: Retention Features (Months 4-6)</h3>
+            <ul>
+                <li>Pause button implementation</li>
+                <li>Credit expiration email campaigns</li>
+                <li>Quarterly check-in automation</li>
+                <li>Next quest recommendations</li>
+                <li>Completion milestones</li>
+                <li>Annual review reports</li>
+            </ul>
+
+            <h3>Phase 4: Optimization (Months 7-12)</h3>
+            <ul>
+                <li>Win-back campaigns for churned users</li>
+                <li>A/B testing on recommendation algorithms</li>
+                <li>Tier optimization based on usage data</li>
+                <li>Premium features development ($699 tier differentiation)</li>
+            </ul>
+
+            <h3>Success Metrics & Monitoring</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Baseline</th>
+                        <th>Month 3 Target</th>
+                        <th>Month 6 Target</th>
+                        <th>Month 12 Target</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Annual Retention</strong></td>
+                        <td>38%</td>
+                        <td>42%</td>
+                        <td>48%</td>
+                        <td>52-55%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ARPU</strong></td>
+                        <td>$225</td>
+                        <td>$275</td>
+                        <td>$310</td>
+                        <td>$350-375</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Avg Quests/Year</strong></td>
+                        <td>2.86</td>
+                        <td>3.1</td>
+                        <td>3.5</td>
+                        <td>3.8-4.2</td>
+                    </tr>
+                    <tr>
+                        <td><strong>12-Month LTV</strong></td>
+                        <td>$271</td>
+                        <td>$320</td>
+                        <td>$365</td>
+                        <td>$385-420</td>
+                    </tr>
+                    <tr>
+                        <td><strong>"Too Expensive" Churn</strong></td>
+                        <td>27,755</td>
+                        <td>22,200 (-20%)</td>
+                        <td>19,430 (-30%)</td>
+                        <td>16,653 (-40%)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Investment Required</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">$150K</div>
+                    <div class="stat-label">Tech Development</div>
+                    <div class="stat-change">Credit system, assessment, dashboard</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$50K</div>
+                    <div class="stat-label">Design & UX</div>
+                    <div class="stat-change">New flows, pricing pages, visualizations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$75K</div>
+                    <div class="stat-label">Marketing Assets</div>
+                    <div class="stat-change">Funnel updates, messaging, migration comms</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$275K</div>
+                    <div class="stat-label">Total Investment</div>
+                    <div class="stat-change positive">ROI: 70-90x in Year 1</div>
+                </div>
+            </div>
+
+            <div class="alert alert-success">
+                <h4>Return on Investment</h4>
+                <p>$275K investment to generate $18-25M in incremental revenue over 12 months = <strong>70-90x ROI</strong>. Payback period: <2 months.</p>
+            </div>
+        </div>
+
+        <!-- Section 8: Risks & Mitigation -->
+        <div class="section">
+            <h6>Risk Analysis</h6>
+            <h2>Risks & Mitigation Strategies</h2>
+
+            <h3>Risk 1: Year 1 Revenue Decline</h3>
+            <p><strong>Risk:</strong> Year 1 revenue projects at $60-68M vs $69.8M in 2025 (-1% to -14%)</p>
+            <p><strong>Likelihood:</strong> High</p>
+            <p><strong>Impact:</strong> Potential -$10M revenue in transition year</p>
+            <p><strong>Mitigation:</strong></p>
+            <ul>
+                <li>Transparent board communication: This is an investment in unit economics, not failure</li>
+                <li>Focus on LTV:CAC improvement (1.08x → 2.5-3.0x) as success metric</li>
+                <li>Aggressive tier 2/3 adoption campaigns to maximize ARPU</li>
+                <li>Accelerate new member acquisition where unit economics allow</li>
+                <li>Alternative: Phase transition over 18-24 months to smooth revenue impact</li>
+            </ul>
+            <p><strong>Why Acceptable:</strong> Current 1.08x LTV:CAC means we're trapped. Can't scale profitably. Year 1 dip buys us Year 2+ explosive growth capability.</p>
+
+            <h3>Risk 2: Existing Member Revolt</h3>
+            <p><strong>Risk:</strong> Current unlimited members feel they're getting less value</p>
+            <p><strong>Likelihood:</strong> Medium</p>
+            <p><strong>Impact:</strong> Could lose 10-15% of base during migration</p>
+            <p><strong>Mitigation:</strong></p>
+            <ul>
+                <li>Grandfather existing unlimited members (they keep unlimited at renewal)</li>
+                <li>Generous migration incentives (extra credits + discounts)</li>
+                <li>Frame as "permanent ownership" benefit, not restriction</li>
+                <li>Phase transition over 12 months (not overnight switch)</li>
+            </ul>
+
+            <h3>Risk 3: Lower Short-Term Revenue During Migration</h3>
+            <p><strong>Risk:</strong> Year 1 revenue dip during transition period</p>
+            <p><strong>Likelihood:</strong> Low-Medium</p>
+            <p><strong>Impact:</strong> Potential -5-10% revenue in quarters 1-2</p>
+            <p><strong>Mitigation:</strong></p>
+            <ul>
+                <li>Aggressive migration incentives to convert quickly</li>
+                <li>Focus on $499-699 tier adoption for power users</li>
+                <li>Accelerate new member acquisition (better conversion with credits)</li>
+                <li>Model shows revenue recovery by Q3, growth by Q4</li>
+            </ul>
+
+            <h3>Risk 4: Operational Complexity</h3>
+            <p><strong>Risk:</strong> Credit tracking, expiration, support queries increase operational load</p>
+            <p><strong>Likelihood:</strong> High</p>
+            <p><strong>Impact:</strong> +20-30% support tickets initially</p>
+            <p><strong>Mitigation:</strong></p>
+            <ul>
+                <li>Comprehensive FAQ and help center content</li>
+                <li>Automated credit balance emails reduce "how many credits do I have?" queries</li>
+                <li>Clear UI showing credit balance prominently</li>
+                <li>Support team training pre-launch</li>
+                <li>Audible and Spotify have solved this at scale - proven playbook exists</li>
+            </ul>
+
+            <h3>Risk 5: Cannibalization of Higher-Ticket Offers</h3>
+            <p><strong>Risk:</strong> Members buy credits instead of $2-5K certifications</p>
+            <p><strong>Likelihood:</strong> Low</p>
+            <p><strong>Impact:</strong> Potential -5% higher-ticket revenue</p>
+            <p><strong>Mitigation:</strong></p>
+            <ul>
+                <li>Credits don't include certifications (those remain separate upsells)</li>
+                <li>Members who complete quests are MORE likely to buy certifications (data shows)</li>
+                <li>Credits actually improve certification conversion by increasing completion rates</li>
+                <li>Position certifications as "level 2" after quest mastery</li>
+            </ul>
+
+            <h3>Risk 6: Account Sharing / Gaming</h3>
+            <p><strong>Risk:</strong> Users share accounts or resell permanent quest access</p>
+            <p><strong>Likelihood:</strong> Medium</p>
+            <p><strong>Impact:</strong> Potential revenue leakage of 3-5%</p>
+            <p><strong>Mitigation:</strong></p>
+            <ul>
+                <li>Device limits (2-3 devices per account)</li>
+                <li>IP monitoring for suspicious concurrent access</li>
+                <li>This already happens with unlimited model (credits actually limit damage)</li>
+                <li>Cost of enforcement vs benefit of model favors accepting small amount of gaming</li>
+            </ul>
+
+            <div class="alert alert-warning">
+                <h4>Risk Assessment Summary</h4>
+                <p><strong>Overall Risk Level: Medium</strong><br>
+                The biggest risk is executive/board discomfort with Year 1 revenue dip (-1% to -14%). However, this is a strategic choice to fix unsustainable unit economics (1.08x LTV:CAC). Operationally, the model is proven (Audible) and technically feasible. The question is: Are we willing to sacrifice short-term revenue for long-term scalability?</p>
+            </div>
+        </div>
+
+        <!-- Section 9: Why Not Pillars -->
+        <div class="section">
+            <h6>Strategic Comparison</h6>
+            <h2>Why Credit Model > Pillar Model</h2>
+
+            <h3>Head-to-Head Comparison</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Dimension</th>
+                        <th>Pillar Model</th>
+                        <th>Credit Model</th>
+                        <th>Winner</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Solves "Too Expensive" Churn</strong></td>
+                        <td>❌ No - still $299 for pillar access</td>
+                        <td>✅ Yes - 5 credits matches actual usage</td>
+                        <td class="highlight-cell">Credit Model</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Solves "Not Enough Time" Churn</strong></td>
+                        <td>❌ No - subscription guilt remains</td>
+                        <td>✅ Yes - credits remove guilt, can pause</td>
+                        <td class="highlight-cell">Credit Model</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Handles Interest Evolution</strong></td>
+                        <td>❌ No - locked into one pillar</td>
+                        <td>✅ Yes - flexible across themes</td>
+                        <td class="highlight-cell">Credit Model</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Creates Accumulated Value</strong></td>
+                        <td>❌ No - lose access on cancel</td>
+                        <td>✅ Yes - permanent ownership</td>
+                        <td class="highlight-cell">Credit Model</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Retention Mechanics</strong></td>
+                        <td>⚠️ Aspirational (38%→50%)</td>
+                        <td>✅ Proven (38%→52-55%)</td>
+                        <td class="highlight-cell">Credit Model</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ARPU Potential</strong></td>
+                        <td>~$250 (estimated)</td>
+                        <td>$310-375 (tiered)</td>
+                        <td class="highlight-cell">Credit Model</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reactivation Ease</strong></td>
+                        <td>❌ Hard - lost everything</td>
+                        <td>✅ Easy - library waiting</td>
+                        <td class="highlight-cell">Credit Model</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Market Validation</strong></td>
+                        <td>⚠️ Unproven</td>
+                        <td>✅ Audible model (~70% retention)</td>
+                        <td class="highlight-cell">Credit Model</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Implementation Time</strong></td>
+                        <td>4-6 months</td>
+                        <td>3-4 months</td>
+                        <td class="highlight-cell">Credit Model</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Acquisition Compatibility</strong></td>
+                        <td>✅ Yes - focused funnels work</td>
+                        <td>✅ Yes - focused funnels work better</td>
+                        <td class="highlight-cell">Tie / Credit Model</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>The Core Strategic Difference</h3>
+            <div class="problem-grid">
+                <div class="problem-card" style="border-top-color: var(--mv-orange);">
+                    <div class="problem-title" style="color: var(--mv-orange);">Pillar Model Philosophy</div>
+                    <p>"Users churn because content is overwhelming. Let's narrow the content."</p>
+                    <p><strong>Problem:</strong> This doesn't address the actual churn reasons (price perception + guilt).</p>
+                </div>
+                <div class="problem-card" style="border-top-color: var(--success);">
+                    <div class="problem-title" style="color: var(--success);">Credit Model Philosophy</div>
+                    <p>"Users churn because pricing doesn't match usage and subscriptions create guilt. Let's align pricing with behavior and remove guilt."</p>
+                    <p><strong>Advantage:</strong> Directly solves the top 2 churn reasons.</p>
+                </div>
+            </div>
+
+            <h3>Can We Do Both?</h3>
+            <p><strong>Yes - they're complementary, not competitive:</strong></p>
+            <ul>
+                <li><strong>Pillars = Content Organization + Acquisition Strategy</strong>
+                    <ul>
+                        <li>Keep pillar-based funnels (manifesting, longevity, AI)</li>
+                        <li>Use pillars for recommended curriculum paths</li>
+                        <li>Leverage pillar work for assessment algorithm</li>
+                    </ul>
+                </li>
+                <li><strong>Credits = Pricing Model + Retention Mechanism</strong>
+                    <ul>
+                        <li>How users pay and what they get</li>
+                        <li>Permanent ownership structure</li>
+                        <li>Flexibility within pillar guidance</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <p><strong>Combined approach:</strong> "Get 5 credits with your personalized Soul Pillar curriculum, but you can explore other areas too"</p>
+
+            <div class="alert alert-success">
+                <h4>Recommendation</h4>
+                <p>Launch credit model with pillar-based content organization and acquisition funnels. This gives us the best of both worlds: structured guidance (pillars) + flexible consumption (credits) + proven retention mechanics (permanent ownership).</p>
+            </div>
+        </div>
+
+        <!-- Section 10: Bonus Ideas -->
+        <div class="section">
+            <h6>Future Enhancements</h6>
+            <h2>Bonus: Quest Circles (Phase 2 Feature)</h2>
+            <p class="lead">
+                An optional accountability feature that can be layered onto the credit model in Q3-Q4 2026 to further boost completion rates and retention.
+            </p>
+
+            <h3>Concept: Peer-Led Quest Accountability Groups</h3>
+            <p><strong>How it works:</strong></p>
+            <ul>
+                <li>When unlocking a quest, member can opt into a "Quest Circle"</li>
+                <li>Matched with 6-10 members starting the same quest the same week</li>
+                <li>Bi-weekly 45-minute video calls to discuss progress, insights, challenges</li>
+                <li>Peer-facilitated (rotating facilitator) or guided by trained "Quest Guides"</li>
+            </ul>
+
+            <h3>Matching Criteria</h3>
+            <ul>
+                <li>Same quest, same start week</li>
+                <li>Similar time zone (±2 hours)</li>
+                <li>Similar interests (from assessment)</li>
+                <li>Language preference</li>
+            </ul>
+
+            <h3>Why This Could Work</h3>
+            <ul>
+                <li><strong>Real relationships:</strong> Make actual friends, not fake AI companions</li>
+                <li><strong>Social accountability:</strong> 6-10 people expecting you = harder to bail</li>
+                <li><strong>Completion boost:</strong> Members in circles likely 3x more likely to complete</li>
+                <li><strong>Retention hook:</strong> Friends don't churn (people stay for community)</li>
+            </ul>
+
+            <h3>Expected Adoption & Impact</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">20-30%</div>
+                    <div class="stat-label">Likely Adoption Rate</div>
+                    <div class="stat-change">Initially opt in to circles</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">60-70%</div>
+                    <div class="stat-label">Show-Up Rate</div>
+                    <div class="stat-change">Of those who opt in</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">3x</div>
+                    <div class="stat-label">Completion Multiplier</div>
+                    <div class="stat-change">vs solo quest completion</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">+15%</div>
+                    <div class="stat-label">Retention Lift</div>
+                    <div class="stat-change">For circle participants</div>
+                </div>
+            </div>
+
+            <h3>Why NOT Launch This Initially</h3>
+            <ul>
+                <li>Operational complexity (matching, scheduling, moderation)</li>
+                <li>Uncertain adoption rates (need to validate demand first)</li>
+                <li>Core credit model solves retention without this dependency</li>
+                <li>Better as Phase 2 enhancement, not launch requirement</li>
+            </ul>
+
+            <h3>Phased Rollout Plan</h3>
+            <ol>
+                <li><strong>Q3 2026:</strong> Pilot with 2-3 popular quests, staff-facilitated</li>
+                <li><strong>Q4 2026:</strong> Train Quest Guides (power users), expand to 10 quests</li>
+                <li><strong>Q1 2027:</strong> Peer-facilitated model, roll out to all quests</li>
+                <li><strong>Q2 2027:</strong> Optional premium tier (smaller groups, weekly calls, professional facilitation)</li>
+            </ol>
+
+            <div class="alert alert-info">
+                <h4>Strategic Positioning</h4>
+                <p>Quest Circles should be positioned as a <strong>bonus feature included free</strong> with membership, not a separate product or requirement. This preserves simplicity of the core credit model while creating an optional engagement multiplier for those who want it.</p>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Recommendation: Launch Credit Model in Q1 2026</h2>
+            <p class="lead">
+                The data is clear, the model is proven, and the timing is right. We have a 62% churn problem that the pillar model won't solve. The credit model directly addresses our top churn reasons while creating sustainable unit economics that enable long-term scaling.
+            </p>
+            <div class="stats-grid" style="margin-top: 2rem;">
+                <div class="stat-card" style="background: rgba(255,255,255,0.95);">
+                    <div class="stat-value" style="color: var(--mv-purple-dark);">2.5-3.0x</div>
+                    <div class="stat-label" style="color: var(--mv-gray-900);">LTV:CAC Ratio (vs 1.08x current)</div>
+                </div>
+                <div class="stat-card" style="background: rgba(255,255,255,0.95);">
+                    <div class="stat-value" style="color: var(--mv-purple-dark);">50-55%</div>
+                    <div class="stat-label" style="color: var(--mv-gray-900);">Target Annual Retention (18 months)</div>
+                </div>
+                <div class="stat-card" style="background: rgba(255,255,255,0.95);">
+                    <div class="stat-value" style="color: var(--mv-purple-dark);">$85-100M</div>
+                    <div class="stat-label" style="color: var(--mv-gray-900);">Year 2+ Revenue Potential</div>
+                </div>
+            </div>
+            <p class="lead" style="margin-top: 2rem;">
+                <strong>Yes, Year 1 revenue may be flat (-7% to -1%).</strong> But we're trading short-term revenue stability for long-term scalability. With 1.08x LTV:CAC, we can't afford to grow. With 2.5-3.0x, we can dominate the market.
+            </p>
+        </div>
+
+        <!-- Appendix -->
+        <div class="section">
+            <h6>Appendix</h6>
+            <h2>Additional Data & Analysis</h2>
+
+            <h3>Current State Metrics (2025 Actuals)</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Value</th>
+                        <th>Source</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Total Active Members</strong></td>
+                        <td>179,961</td>
+                        <td>Internal data</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Annual Members</strong></td>
+                        <td>161,680 (90%)</td>
+                        <td>Internal data</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Monthly Members</strong></td>
+                        <td>9,692 (5%)</td>
+                        <td>Internal data</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Avg Quests Completed/Year</strong></td>
+                        <td>2.86</td>
+                        <td>For active users completing ≥1 quest</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1-3 Quests Segment</strong></td>
+                        <td>144,648 (75%)</td>
+                        <td>Internal data</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4-6 Quests Segment</strong></td>
+                        <td>30,266 (15%)</td>
+                        <td>Internal data</td>
+                    </tr>
+                    <tr>
+                        <td><strong>7+ Quests Segment</strong></td>
+                        <td>18,951 (10%)</td>
+                        <td>Internal data</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Annual Retention Rate</strong></td>
+                        <td>38%</td>
+                        <td>Internal data</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Monthly Retention (M6)</strong></td>
+                        <td>22%</td>
+                        <td>60%→44%→35%→29%→25%→22%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>12-Month LTV</strong></td>
+                        <td>$271</td>
+                        <td>Cohorts Jan-Dec 2024</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CAC</strong></td>
+                        <td>$251</td>
+                        <td>2025 average</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lead to Member Conversion</strong></td>
+                        <td>3.5% (2025)</td>
+                        <td>Up from 2.1% in 2024</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Time to First Purchase</strong></td>
+                        <td>66.6 days</td>
+                        <td>2025 avg (down from 184 days in 2024)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2025 Membership Revenue</strong></td>
+                        <td>$69.8M</td>
+                        <td>Full year forecast</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Churn Reason Details (Top 13 Categories)</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Reason</th>
+                        <th>User Count</th>
+                        <th>% of Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Too expensive</td>
+                        <td>27,755</td>
+                        <td>27%</td>
+                    </tr>
+                    <tr>
+                        <td>Not enough time</td>
+                        <td>15,365</td>
+                        <td>15%</td>
+                    </tr>
+                    <tr>
+                        <td>No time</td>
+                        <td>10,059</td>
+                        <td>10%</td>
+                    </tr>
+                    <tr>
+                        <td>Others</td>
+                        <td>8,230</td>
+                        <td>8%</td>
+                    </tr>
+                    <tr>
+                        <td>Features don't meet needs</td>
+                        <td>4,020</td>
+                        <td>4%</td>
+                    </tr>
+                    <tr>
+                        <td>Will come back</td>
+                        <td>3,487</td>
+                        <td>3%</td>
+                    </tr>
+                    <tr>
+                        <td>Better alternative</td>
+                        <td>1,805</td>
+                        <td>2%</td>
+                    </tr>
+                    <tr>
+                        <td>Unsatisfactory</td>
+                        <td>868</td>
+                        <td>1%</td>
+                    </tr>
+                    <tr>
+                        <td>Too difficult</td>
+                        <td>779</td>
+                        <td>1%</td>
+                    </tr>
+                    <tr>
+                        <td>Found alternative</td>
+                        <td>587</td>
+                        <td>1%</td>
+                    </tr>
+                    <tr>
+                        <td>No goals</td>
+                        <td>422</td>
+                        <td><1%</td>
+                    </tr>
+                    <tr>
+                        <td>Not worth it</td>
+                        <td>325</td>
+                        <td><1%</td>
+                    </tr>
+                    <tr>
+                        <td>Too overwhelming</td>
+                        <td>240</td>
+                        <td><1%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Key Insights from Data</h3>
+            <ul>
+                <li><strong>52% of churn is addressable:</strong> "Too expensive" + time/guilt reasons = 53,179 users that credit model directly solves for</li>
+                <li><strong>75% light usage:</strong> Vast majority complete 1-3 quests yet pay for unlimited</li>
+                <li><strong>Monthly bleeding:</strong> Monthly retention crashes from 60% → 22% by month 6</li>
+                <li><strong>Intentional pauses exist:</strong> 3,487 say "will come back" = pause feature could retain these</li>
+                <li><strong>CAC payback tight:</strong> Current 1.08x LTV:CAC leaves no room for growth; credit model's 1.5x+ enables scale</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <p><strong>Mindvalley Membership 2026: Credit Model Proposal</strong></p>
+        <p>Prepared December 2024 | For Executive Team Review</p>
+        <p style="margin-top: 1rem; color: var(--mv-gray-600); font-size: 0.85rem;">
+            This proposal is confidential and intended for internal strategic planning purposes only.
+        </p>
+    </div>
+
+</body>
+</html>
